@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-usa-dol
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.dollaborstandardscompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-usa-dol")
+  (:iri-base "https://itonami.cloud/ns/dol-labor-standards-compliance#")
+
+  (class :dol-labor-standards-compliance/LaborStandardsStatute
+    (:extends [:kotoba/Resource])
+    (:implements [:dol-labor-standards-compliance/DomainGovernedArtifact])
+    (:primary-key :dol-labor-standards-compliance/statuteId)
+    (:required [:dol-labor-standards-compliance/statuteId :dol-labor-standards-compliance/statuteCode :dol-labor-standards-compliance/statuteName :dol-labor-standards-compliance/enactedYear :dol-labor-standards-compliance/appliesToContractType :dol-labor-standards-compliance/isActive])
+    (:invariant "A contract must resolve to exactly one primary statute: SCA for services, DBRA for construction, PCA for supply.")
+    (:meaning "Determines which labor-standards statute applies to a given procurement contract based on its principal purpose."))
+
+  (class :dol-labor-standards-compliance/ProcurementContract
+    (:extends [:kotoba/Resource])
+    (:implements [:dol-labor-standards-compliance/DomainGovernedArtifact])
+    (:primary-key :dol-labor-standards-compliance/contractId)
+    (:required [:dol-labor-standards-compliance/contractId :dol-labor-standards-compliance/contractNumber :dol-labor-standards-compliance/contractTitle :dol-labor-standards-compliance/principalPurpose :dol-labor-standards-compliance/awardingAgency :dol-labor-standards-compliance/contractValue :dol-labor-standards-compliance/effectiveDate :dol-labor-standards-compliance/statuteId :dol-labor-standards-compliance/contractorId])
+    (:invariant "Phases must be advanced sequentially; no phase may be marked complete before its predecessor.")
+    (:meaning "Enforces valid state transitions in the compliance lifecycle and prevents skipping phases."))
+
+  (class :dol-labor-standards-compliance/ComplianceObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:dol-labor-standards-compliance/DomainGovernedArtifact])
+    (:primary-key :dol-labor-standards-compliance/obligationId)
+    (:required [:dol-labor-standards-compliance/obligationId :dol-labor-standards-compliance/obligationCode :dol-labor-standards-compliance/obligationDescription :dol-labor-standards-compliance/severity :dol-labor-standards-compliance/deadlineDays :dol-labor-standards-compliance/isVerified :dol-labor-standards-compliance/statuteId :dol-labor-standards-compliance/contractId])
+    (:invariant "Every ComplianceRegistryEntry with isImmutable=true must reject any subsequent write operations.")
+    (:meaning "Guarantees that once a compliance registry entry is recorded it cannot be modified or deleted."))
+
+  (class :dol-labor-standards-compliance/CompliancePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:dol-labor-standards-compliance/DomainGovernedArtifact])
+    (:primary-key :dol-labor-standards-compliance/phaseId)
+    (:required [:dol-labor-standards-compliance/phaseId :dol-labor-standards-compliance/phaseName :dol-labor-standards-compliance/phaseOrder :dol-labor-standards-compliance/estimatedDurationDays :dol-labor-standards-compliance/isCurrent :dol-labor-standards-compliance/startedAt :dol-labor-standards-compliance/contractId])
+    (:invariant "OFCCP obligations are only instantiated when ContractorProfile.ofccpCovered is true.")
+    (:meaning "Controls whether OFCCP-specific obligations (Section 503, VEVRAA) are activated for a contractor."))
+
+  (class :dol-labor-standards-compliance/ComplianceRegistryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:dol-labor-standards-compliance/DomainGovernedArtifact])
+    (:primary-key :dol-labor-standards-compliance/entryId)
+    (:required [:dol-labor-standards-compliance/entryId :dol-labor-standards-compliance/entryType :dol-labor-standards-compliance/recordedAt :dol-labor-standards-compliance/recordedBy :dol-labor-standards-compliance/findingSummary :dol-labor-standards-compliance/isImmutable])
+    (:invariant "Deadline is always contract effectiveDate plus obligation deadlineDays; negative deadlines are rejected.")
+    (:meaning "Computes the compliance deadline for an obligation based on the statute and contract effective date."))
+
+  (class :dol-labor-standards-compliance/ContractorProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:dol-labor-standards-compliance/DomainGovernedArtifact])
+    (:primary-key :dol-labor-standards-compliance/contractorId)
+    (:required [:dol-labor-standards-compliance/contractorId :dol-labor-standards-compliance/legalEntityName :dol-labor-standards-compliance/ueiNumber :dol-labor-standards-compliance/registrationDate :dol-labor-standards-compliance/ofccpCovered :dol-labor-standards-compliance/employeeCount])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A registered federal contractor subject to DOL labor-standards compliance navigation."))
+
+  (relation :dol-labor-standards-compliance/statuteGovernsContract
+    (:from :dol-labor-standards-compliance/LaborStandardsStatute)
+    (:to :dol-labor-standards-compliance/ProcurementContract)
+    (:foreign-key :dol-labor-standards-compliance/statuteId))
+
+  (relation :dol-labor-standards-compliance/statuteCreatesObligation
+    (:from :dol-labor-standards-compliance/LaborStandardsStatute)
+    (:to :dol-labor-standards-compliance/ComplianceObligation)
+    (:foreign-key :dol-labor-standards-compliance/statuteId))
+
+  (relation :dol-labor-standards-compliance/contractHasObligation
+    (:from :dol-labor-standards-compliance/ProcurementContract)
+    (:to :dol-labor-standards-compliance/ComplianceObligation)
+    (:foreign-key :dol-labor-standards-compliance/contractId))
+
+  (relation :dol-labor-standards-compliance/contractHasPhase
+    (:from :dol-labor-standards-compliance/ProcurementContract)
+    (:to :dol-labor-standards-compliance/CompliancePhase)
+    (:foreign-key :dol-labor-standards-compliance/contractId))
+
+  (relation :dol-labor-standards-compliance/contractorHasContract
+    (:from :dol-labor-standards-compliance/ContractorProfile)
+    (:to :dol-labor-standards-compliance/ProcurementContract)
+    (:foreign-key :dol-labor-standards-compliance/contractorId))
+
+  (action :dol-labor-standards-compliance/register-compliance-obligation
+    (:target :dol-labor-standards-compliance/ComplianceObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new compliance obligation linked to a statute and procurement contract, setting severity and deadline."))
+
+  (action :dol-labor-standards-compliance/advance-compliance-phase
+    (:target :dol-labor-standards-compliance/CompliancePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a contract's compliance lifecycle to the next phase, marking the current phase as complete."))
+
+  (action :dol-labor-standards-compliance/record-registry-entry
+    (:target :dol-labor-standards-compliance/ComplianceRegistryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit-ledger entry documenting a compliance determination or finding."))
+
+  (action :dol-labor-standards-compliance/verify-obligation
+    (:target :dol-labor-standards-compliance/ComplianceObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a compliance obligation as verified after evidence of compliance has been reviewed."))
+
+  (action :dol-labor-standards-compliance/update-contractor-profile
+    (:target :dol-labor-standards-compliance/ContractorProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates contractor registration details including OFCCP coverage status and employee count."))
+
+)
