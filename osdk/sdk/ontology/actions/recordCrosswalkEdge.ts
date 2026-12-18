@@ -8,11 +8,17 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace advanceCompliancePhase {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    contractId: {
-      displayName: 'ContractId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -23,17 +29,17 @@ export namespace advanceCompliancePhase {
       nullable: false;
       type: 'timestamp';
     };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    estimatedDurationDays: {
-      displayName: 'EstimatedDurationDays';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,35 +53,35 @@ export namespace advanceCompliancePhase {
       nullable: false;
       type: 'string';
     };
-    isCurrent: {
-      displayName: 'IsCurrent';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    phaseId: {
-      displayName: 'PhaseId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    phaseName: {
-      displayName: 'PhaseName';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    phaseOrder: {
-      displayName: 'PhaseOrder';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
-    };
-    startedAt: {
-      displayName: 'StartedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +98,32 @@ export namespace advanceCompliancePhase {
   };
 
   /**
-   * Transitions a contract's compliance lifecycle to the next phase, marking the current phase as complete.
+   * Record a verified crosswalk edge from ISO3166-USA-DOL.
    */
   export interface Params {
-    readonly contractId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly estimatedDurationDays: ActionParam.PrimitiveType<'integer'>;
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCurrent?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly phaseId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly phaseName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly phaseOrder: ActionParam.PrimitiveType<'integer'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace advanceCompliancePhase {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transitions a contract's compliance lifecycle to the next phase, marking the current phase as complete.
+     * Record a verified crosswalk edge from ISO3166-USA-DOL.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: advanceCompliancePhase.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<advanceCompliancePhase.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Transitions a contract's compliance lifecycle to the next phase, marking the current phase as complete.
+ * Record a verified crosswalk edge from ISO3166-USA-DOL.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [contractId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"integer">} estimatedDurationDays
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCurrent]
- * @param {ActionParam.PrimitiveType<"string">} phaseId
- * @param {ActionParam.PrimitiveType<"string">} phaseName
- * @param {ActionParam.PrimitiveType<"integer">} phaseOrder
- * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface advanceCompliancePhase extends ActionDefinition<advanceCompliancePhase.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'advanceCompliancePhase';
-    description: "Transitions a contract's compliance lifecycle to the next phase, marking the current phase as complete.";
-    displayName: 'Advance Compliance Phase';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISO3166-USA-DOL.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      CompliancePhase: {
+      Iso3166UsaDolCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: advanceCompliancePhase.ParamsDefinition;
-    rid: 'ri.action.advance-compliance-phase';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'advance-compliance-phase';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: advanceCompliancePhase.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'advanceCompliancePhase';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'advance-compliance-phase';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const advanceCompliancePhase: advanceCompliancePhase = {
-  apiName: 'advanceCompliancePhase',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'advance-compliance-phase',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

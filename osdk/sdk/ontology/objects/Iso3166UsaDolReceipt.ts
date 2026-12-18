@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcurementContract } from './ProcurementContract.js';
-import type { ComplianceObligation } from './ComplianceObligation.js';
+import type { Iso3166UsaDolSchemeEntry } from './Iso3166UsaDolSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LaborStandardsStatute {
+export namespace Iso3166UsaDolReceipt {
   export type PropertyKeys =
-    | 'appliesToContractType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'enactedYear'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'statuteCode'
-    | 'statuteId'
-    | 'statuteName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly derivedObligations: ComplianceObligation.ObjectSet;
-    readonly governedContracts: ProcurementContract.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166UsaDolSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AppliesToContractType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly appliesToContractType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace LaborStandardsStatute {
     /**
      *   property status: active
      *
-     *   display name: 'EnactedYear'
-     */
-    readonly enactedYear: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace LaborStandardsStatute {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteCode'
+     *   display name: 'ReceiptId'
      */
-    readonly statuteCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'StatuteId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly statuteId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteName'
+     *   display name: 'RootCid'
      */
-    readonly statuteName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace LaborStandardsStatute {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LaborStandardsStatute, LaborStandardsStatute.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166UsaDolReceipt, Iso3166UsaDolReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LaborStandardsStatute.Props = keyof LaborStandardsStatute.Props,
-  > = $Osdk.Instance<LaborStandardsStatute, OPTIONS, K>;
+    K extends keyof Iso3166UsaDolReceipt.Props = keyof Iso3166UsaDolReceipt.Props,
+  > = $Osdk.Instance<Iso3166UsaDolReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LaborStandardsStatute.Props = keyof LaborStandardsStatute.Props,
+    K extends keyof Iso3166UsaDolReceipt.Props = keyof Iso3166UsaDolReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LaborStandardsStatute extends $ObjectTypeDefinition {
+export interface Iso3166UsaDolReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LaborStandardsStatute';
-  primaryKeyApiName: 'statuteId';
+  apiName: 'Iso3166UsaDolReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LaborStandardsStatute.ObjectSet;
-    props: LaborStandardsStatute.Props;
-    linksType: LaborStandardsStatute.Links;
-    strictProps: LaborStandardsStatute.StrictProps;
-    requiredProps: 'statuteId';
-    apiName: 'LaborStandardsStatute';
-    description: 'A federal labor-standards statute (SCA, DBRA, PCA, OFCCP) that governs specific categories of federal procurement contracts.';
-    displayName: 'Labor Standards Statute';
+    objectSet: Iso3166UsaDolReceipt.ObjectSet;
+    props: Iso3166UsaDolReceipt.Props;
+    linksType: Iso3166UsaDolReceipt.Links;
+    strictProps: Iso3166UsaDolReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166UsaDolReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-USA-DOL.';
+    displayName: 'ISO3166-USA-DOL Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface LaborStandardsStatute extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      derivedObligations: $ObjectMetadata.Link<ComplianceObligation, true>;
-      governedContracts: $ObjectMetadata.Link<ProcurementContract, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166UsaDolSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'statuteId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AppliesToContractType'
+       *   display name: 'CanonicalTargetId'
        */
-      appliesToContractType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface LaborStandardsStatute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnactedYear'
-       */
-      enactedYear: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface LaborStandardsStatute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteCode'
+       *   display name: 'ReceiptId'
        */
-      statuteCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteId'
+       *   display name: 'RepositoryAnchorId'
        */
-      statuteId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteName'
+       *   display name: 'RootCid'
        */
-      statuteName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface LaborStandardsStatute extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.LaborStandardsStatute';
+    rid: 'ri.Iso3166UsaDolReceipt';
     status: 'ACTIVE';
-    titleProperty: 'statuteId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LaborStandardsStatute = {
+export const Iso3166UsaDolReceipt = {
   type: 'object',
-  apiName: 'LaborStandardsStatute',
+  apiName: 'Iso3166UsaDolReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'statuteId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LaborStandardsStatute',
+    rid: 'ri.Iso3166UsaDolReceipt',
   },
-} satisfies LaborStandardsStatute & { internalDoNotUseMetadata: { rid: string } } as LaborStandardsStatute;
+} satisfies Iso3166UsaDolReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166UsaDolReceipt;
